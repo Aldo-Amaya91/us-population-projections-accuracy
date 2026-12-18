@@ -53,10 +53,9 @@ The Vintage 2025 estimates are also estimates, so the gaps measure the distance 
 ## Approach
 
 1. **Gather:** downloaded the 2017 National Population Projections manually and the Vintage 2025 monthly population estimates programmatically.
-2. **Assess:** identified two data quality issues and two tidiness issues, each checked visually and programmatically.
+2. **Assess:** checked both datasets for quality and structural problems, visually and programmatically.
 3. **Clean:** fixed each issue on copies of the raw data and combined both datasets into one table of 3,636 rows and 6 variables (year, group, sex, age, projected and estimated population).
 4. **Store:** saved the raw and cleaned data as CSV files and in a SQLite database.
-5. **Analyze:** created the age group, the gap and the error as a percentage of the estimate, and answered three questions with charts designed following *Storytelling with Data*.
 
 ## Repository structure
 
@@ -65,12 +64,13 @@ The Vintage 2025 estimates are also estimates, so the gaps measure the distance 
 ├── data/
 │   ├── np2017_d1_mid.csv                        # 2017 projections, main series (downloaded manually)
 │   ├── nc-est2025-alldata-r-file*.csv           # Vintage 2025 monthly estimates, six files (2020–2025)
-│   └── cleaned_data_population.csv              # final dataset: 3,636 rows and 6 variables
+│   ├── cleaned_data_population.csv              # final dataset: 3,636 rows and 6 variables
+│   └── population.db                            # SQLite database with the raw and cleaned tables
 ├── images/                                      # charts shown in this README
 └── requirements.txt
 ```
 
-Running the notebook also creates `raw_data_projections.csv`, `raw_data_estimates.csv` and `population.db` in `data/`. They are not included in the repository.
+Running the notebook also creates `raw_data_projections.csv` and `raw_data_estimates.csv` in `data/`, copies of the raw data that are not included in the repository.
 
 ## How to run
 
@@ -85,8 +85,6 @@ Then run all cells. The data paths are relative to the repository, and the noteb
 
 - [2017 National Population Projections Datasets](https://www.census.gov/data/datasets/2017/demo/popproj/2017-popproj.html), U.S. Census Bureau: main series by single year of age, sex, race and Hispanic origin (`np2017_d1_mid.csv`).
 - [National Population by Characteristics: 2020–2025](https://www.census.gov/data/datasets/time-series/demo/popest/2020s-national-detail.html), U.S. Census Bureau: Vintage 2025 monthly estimates by age, sex, race and Hispanic origin (NC-EST2025-ALLDATA).
-
-This project was completed as part of the Udacity Data Analyst Nanodegree (project: Real World Data Wrangling with Python).
 
 ## Tools
 
