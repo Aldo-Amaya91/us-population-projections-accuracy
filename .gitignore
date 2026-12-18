@@ -1,0 +1,11 @@
+# Created when the notebook runs: raw copies and SQLite database
+data/raw_data_projections.csv
+data/raw_data_estimates.csv
+data/population.db
+
+# Jupyter autosave copies
+.ipynb_checkpoints/
+
+# Python cache files
+__pycache__/
+.vscode/
